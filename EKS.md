@@ -12,3 +12,43 @@
 * Kubernetes is cloud-agnostic (can be used in any cloud – Azure, GCP…)
 * For multiple regions, deploy one EKS cluster per region
 * Collect logs and metrics using CloudWatch Container Insights
+
+## Amazon EKS – Node Types
+
+**Managed Node Groups**
+* Creates and manages Nodes (EC2 instances) for you
+* Nodes are part of an ASG managed by EKS
+* Supports On-Demand or Spot Instances
+
+**Self-Managed Nodes**
+* Nodes created by you and registered to the EKS cluster and managed by an ASG
+* You can use prebuilt AMI - Amazon EKS Optimized AMI
+* Supports On-Demand or Spot Instances
+
+**AWS Fargate**
+* No maintenance required; no nodes managed
+
+## Amazon EKS – Data Volumes
+
+* Need to specify StorageClass manifest on your EKS cluster
+* Leverages a Container Storage Interface (CSI) compliant driver
+
+## AWS App Runner
+
+![image](https://user-images.githubusercontent.com/35992840/217240201-0e28483c-d599-4fe8-b3f2-048727ad1030.png)
+
+* Fully managed service that makes it easy to deploy web  applications and APIs at scale
+* No infrastructure experience required
+* Start with your source code or container image
+* Automatically builds and deploy the web app
+* Automatic scaling, highly available, load balancer, encryption
+* VPC access support
+* Connect to database, cache, and message queue services
+
+**Use cases: web apps, APIs, microservices, rapid production  deployments**
+
+
+
+
+
+
