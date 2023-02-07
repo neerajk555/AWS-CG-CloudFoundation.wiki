@@ -59,6 +59,28 @@ _Amazon’s own Serverless container platform -  Works with ECS and with EKS_
 
 ![image](https://user-images.githubusercontent.com/35992840/217235777-72e815b0-f3ca-4ebe-9a30-9b5582d75f26.png)
 
+* Application Load Balancer supported  and works for most use cases
+* Network Load Balancer recommended  only for high throughput / high  performance use cases, or to pair it with  AWS Private Link
+* Elastic Load Balancer supported but not  recommended (no advanced features –  no Fargate)
+
+## Amazon ECS – Data Volumes (EFS)
+
+![image](https://user-images.githubusercontent.com/35992840/217236672-a037178c-a638-4274-b1c6-47dc3fb2a591.png)
+
+* Mount EFS file systems onto ECS tasks
+* Works for both EC2 and Fargate launch types
+* Tasks running in any AZ will share the same data  in the EFS file system
+* Fargate + EFS = Serverless
+
+**Use cases: persistent multi-AZ shared storage for  your containers**
+
+* Note: Amazon S3 cannot be mounted as a file system
+
+
+
+
+
+
 
 
 
