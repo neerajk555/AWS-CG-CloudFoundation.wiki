@@ -113,6 +113,7 @@
 **Terraform Cloud**
 
 > `terraform login ` _ #obtain and save API token for Terraform cloud_
+
 > `terraform logout` _ #Log out of Terraform Cloud, defaults to hostname app.terraform.io_
 
 
