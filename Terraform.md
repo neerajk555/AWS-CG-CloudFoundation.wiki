@@ -53,3 +53,18 @@ resource "aws_instance" "app_server" {
 ### Complex Folder Structure
  
 ![image](https://user-images.githubusercontent.com/35992840/217935335-c9b77537-3e52-43d6-aa40-3b3330b3eee3.png)
+
+**Give Terraform files logical names**
+```
+main.tf: contains all providers, resources and data sources
+variables.tf: contains all defined variables
+output.tf: contains all output resources
+```
+
+```
+provider.tf: contains the terraform block and provider block
+data.tf: contains all data sources
+variables.tf: contains all defined variables
+locals.tf: contains all local variables
+output.tf: contains all output resources
+```
