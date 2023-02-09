@@ -2,9 +2,20 @@
 
 ![](https://content.hashicorp.com/api/assets?product=tutorials&version=main&asset=public%2Fimg%2Fterraform%2Fterraform-iac.png)
 
+### How Terraform Works?
+
+![image](https://user-images.githubusercontent.com/35992840/217855442-7d2b7161-0f60-4ba1-84bf-6c69e7b6c832.png)
+
+### Terraform LifeCycle
+
+![image](https://user-images.githubusercontent.com/35992840/217855281-05d014ef-f913-4b6e-acbd-8370b4f39500.png)
+
+
 ![image](https://user-images.githubusercontent.com/35992840/217835205-8f552484-aa8c-431f-be41-e2b327403c73.png)
 
 ![image](https://user-images.githubusercontent.com/35992840/217835030-464701bd-5994-4b7e-81b4-9012c077d700.png)
+
+
 
 
 **main.tf**
