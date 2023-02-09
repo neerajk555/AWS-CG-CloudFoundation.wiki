@@ -46,4 +46,10 @@ resource "aws_instance" "app_server" {
 }
 ```
 
+### Simple Folder Structure 
+
+![image](https://user-images.githubusercontent.com/35992840/217935439-36e1e9eb-6c10-4c8d-85d0-eaf2b78ac8c2.png)
+
+### Complex Folder Structure
  
+![image](https://user-images.githubusercontent.com/35992840/217935335-c9b77537-3e52-43d6-aa40-3b3330b3eee3.png)
