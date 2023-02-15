@@ -423,9 +423,9 @@ terraform {
 
 # Configure the AWS Provider
 provider "aws" {
-  region = "us-west-2"
-   access_key = "_addy-access-key_"
-   secret_key = "_add-secret-key_"
+    region="us-west-2"
+    access_key = "AKIA6AK5B2HLWZPTFAIT"
+    secret_key = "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"
 }
 
 # Providing a reference to our default VPC
@@ -434,15 +434,15 @@ resource "aws_default_vpc" "default_vpc" {
 
 # Providing a reference to our default subnets
 resource "aws_default_subnet" "default_subnet_a" {
-  availability_zone = "us-east-1a"
+  availability_zone = "us-west-2a"
 }
 
 resource "aws_default_subnet" "default_subnet_b" {
-  availability_zone = "us-east-1b"
+  availability_zone = "us-west-2b"
 }
 
 resource "aws_default_subnet" "default_subnet_c" {
-  availability_zone = "us-east-1c"
+  availability_zone = "us-west-2c"
 }
 
 resource "aws_ecr_repository" "my_first_ecr_repo" {
