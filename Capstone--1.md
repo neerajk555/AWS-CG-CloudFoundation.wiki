@@ -66,7 +66,7 @@ We would be following the steps as mentioned below in order so that we would be 
 * Run the React web application `npm start`
 * You should see your app at `http://localhost:3000/:`
 * Our app can be accessed using the public IP. But we will look into that later. Do a Ctrl+c to exit. 
-* _If you are interesting to see the mock React App and it's output - perform all the sub steps of Step 1 on your training VM._
+* _If you are interested to see the mock React App and it's output - perform all the above mentioned steps(Cloning the Weather Web Application) on your training VM._
 
 **Step 2. Dockerize the React App**
 
