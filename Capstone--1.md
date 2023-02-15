@@ -368,6 +368,22 @@ resource "aws_security_group" "service_security_group" {
 * The complete main.tf file for the end-to-end terraform infrastructure creation script 
 
 ```
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 4.0"
+    }
+  }
+}
+
+# Configure the AWS Provider
+provider "aws" {
+  region = "us-west-2"
+   access_key = "_addy-access-key_"
+   secret_key = "_add-secret-key_"
+}
+
 # Providing a reference to our default VPC
 resource "aws_default_vpc" "default_vpc" {
 }
