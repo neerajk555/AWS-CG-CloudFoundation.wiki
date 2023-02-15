@@ -411,9 +411,9 @@ resource "aws_security_group" "service_security_group" {
 
 * We have successfully migrated our local React Web Weather application on the AWS ECS Services using the Terraform as Infrastructure as Code tool. 
 
-* If you have successfully executed this project using Docker and Terraform scripts - try deploying this application using AWS Console -UI. Understand the challenges. Makes notes for the final presentation Deck - on the pro's and con's of the 2 different process! 
+**If you have successfully executed this project using Docker and Terraform scripts - try deploying this application using AWS Console -UI. Understand the challenges. Makes notes for the final presentation Deck - on the pro's and con's of the 2 different process! **
 
-* The complete main.tf file for the end-to-end terraform infrastructure creation script 
+### The complete main.tf file for the end-to-end terraform infrastructure creation script 
 
 ```
 terraform {
