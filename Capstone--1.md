@@ -92,8 +92,14 @@ resource "aws_ecr_repository" "my_first_ecr_repo" {
 * _We will be using the `terraform apply` command repeatedly throughout this tutorial to deploy our changes. _
 * If you then navigate to the AWS ECR service on your AWS Console, you should see your newly created repository.
 * Now we can push our React application image up to this repository. Click on the repository and click View push commands. 
-* A modal will appear with four commands you need to run locally in order to have your image pushed up to your repository.
-* Once you have run these commands, you should be able to view your pushed image in your repository.
+
+![image](https://user-images.githubusercontent.com/35992840/219017416-200455ce-99cf-4c5c-b043-d2825bc3fbdf.png)
+
+* A modal will appear with four commands you need to run locally in order to have your image pushed up to your repository. 
+
+![image](https://user-images.githubusercontent.com/35992840/219017546-ee1ce1ce-76a1-4bf7-b624-84f06f96ee3c.png)
+
+* Once you have run the above commands, you should be able to view your pushed image in your repository.
 
 **Step 4. Create the AWS ECS Cluster**
 
