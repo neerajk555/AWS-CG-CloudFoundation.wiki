@@ -75,7 +75,11 @@ We would be following the steps as mentioned below in order so that we would be 
 
 **Step 2. Dockerize the React App**
 
-* Create a Dockerfile in your project directory and populate it with the following code: (Challenge task - you can make changes to adjust to latest versions)
+* Create a Dockerfile in your project directory and populate it with the following code: 
+
+> **Note - you can make changes to adjust to latest versions and if the pull rate limit is exhausted then try replacing the base image** 
+> `FROM node:13.12.0-alpine` to `FROM public.ecr.aws/docker/library/node:16.18.1-alpine`
+
 ```
 # pull official base image
 FROM node:13.12.0-alpine
