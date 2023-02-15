@@ -6,6 +6,8 @@ In this project, we would be working on a pre-developed React Weather Applicatio
 
 We will be working on how to move the Weather web-app on the AWS ECS container service by building a Docker Image and moving in the AWS Elastic Container Registry service.
 
+Make sure to provide unique name to every resource - feel free to edit the configuration files if needed
+
 ### Overview and Steps To be Followed
 
 * Create and launch an EC2 Instance with Amazon Linux 2 by adding SSH, HTTP and HTTPS to the security group. Don't forget to create and download the EC2 key pair that helps to connect via the SSH
