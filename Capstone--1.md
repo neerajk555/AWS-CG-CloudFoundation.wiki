@@ -77,7 +77,6 @@ provider "aws" {
    access_key = "_addy-access-key_"
    secret_key = "_add-secret-key_"
 }
-}
 
 resource "aws_ecr_repository" "my_first_ecr_repo" {
   name = "my-first-ecr-repo" # Naming my repository
