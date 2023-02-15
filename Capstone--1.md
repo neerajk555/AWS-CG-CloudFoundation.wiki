@@ -2,7 +2,7 @@
 
 In this project, we would be working on a pre-developed React Weather Application, which can be easily cloned from [GitHub Repo](https://github.com/neerajk555/weather-app-indicator) and moving the web application in the containers using the AWS Elastic Container Service(ECS) using the Terraform as an Infrastructure as Code tool.
 
-**Quick Note: Daily pulls for an individual Docker Pro and Team Subscriber are limited to 5,000 image pulls from Docker hub per 24 hours. Feel free to use the ECR Market Place if the limit exhaust! **
+**Quick Note:** **Daily pulls for an individual Docker Pro and Team Subscriber are limited to 5,000 image pulls from Docker hub per 24 hours.** **Feel free to use the ECR Market Place if the limit exhaust! **
 
 ![image](https://user-images.githubusercontent.com/35992840/219002702-f127f552-0375-41b1-a0ad-a900d7c88f46.png)
 
