@@ -16,7 +16,36 @@ sudo yum update -y
 sudo yum install git -y
 git version
 ```
-* 
+* Next, install nodejs on your EC2 instance by running the following command:
+```
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh | bash
+. ~/.nvm/nvm.sh
+nvm install 16
+```
+* Test that Node.js is installed and running correctly by typing the following at the command line. 
+`node -e "console.log('Running Node.js ' + process.version)"`
+
+* Next, install docker on your EC2 instance by running the following command:
+```
+sudo yum update -y
+sudo amazon-linux-extras install docker
+sudo service docker start
+sudo usermod -a -G docker ec2-user
+```
+* Reboot your instance using the console.
+* Once your instance is up and running - SSH into the machine and run - `sudo service docker start`
+* Verify that the ec2-user can run Docker commands without sudo - `docker info `
+* _In some cases, you may need to reboot your instance to provide permissions for the ec2-user to access the Docker daemon. Try rebooting your instance if you see the following error "Cannot connect to the Docker daemon. Is the docker daemon running on this host?" _
+
+* Next, install Terrform on your EC2 instance by running the following command:
+```
+sudo yum install -y yum-utils
+sudo yum-config-manager --add-repo https://rpm.releases.hashicorp.com/AmazonLinux/hashicorp.repo
+sudo yum -y install terraform
+```
+* Verify the installation, run `terraform -help`
+* Verify that the installation worked by opening a new terminal session and listing Terraform's available subcommands.
+
 
 We would be following the steps as mentioned below in order so that we would be able to replicate the same scenario on your local instance with the complete application deployed on AWS instance:
 
