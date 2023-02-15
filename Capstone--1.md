@@ -8,6 +8,16 @@ We will be working on how to move the Weather web-app on the AWS ECS container s
 
 ### Overview and Steps To be Followed
 
+* Create and launch an EC2 Instance with Amazon Linux 2 by adding SSH, HTTP and HTTPS to the security group. Don't forget to create and download the EC2 key pair that helps to connect via the SSH
+* SSH to the EC2 instance
+* On your EC2 instance, install git by running the following commands:
+```
+sudo yum update -y
+sudo yum install git -y
+git version
+```
+* 
+
 We would be following the steps as mentioned below in order so that we would be able to replicate the same scenario on your local instance with the complete application deployed on AWS instance:
 
 * Git Clone the Weather Application Repository.
