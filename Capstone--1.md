@@ -5,8 +5,6 @@ In this project, we would be working on a pre-developed React Weather Applicatio
 > Quick Note: For anonymous users, the rate limit is set to 100 pulls per 6 hours per IP address. For authenticated users, it's 200 pulls per 6 hour period. Users with a paid Docker subscription get up to 5000 pulls per day. If you require a higher number of pulls, you can also purchase an Enhanced Service Account add-on. [Download rate limit](https://docs.docker.com/docker-hub/download-rate-limit/#:~:text=For%20anonymous%20users%2C%20the%20rate,Enhanced%20Service%20Account%20add%2Don.) 
 > Feel free to use the ECR Market Place if the limit exhaust - public.ecr.aws/docker/library/node:16.18.1-alpine 
 
-![image](https://user-images.githubusercontent.com/35992840/219002702-f127f552-0375-41b1-a0ad-a900d7c88f46.png)
-
 We will be working on how to move the Weather web-app on the AWS ECS container service by building a Docker Image and moving in the AWS Elastic Container Registry service.
 
 Make sure to provide unique name to every resource - feel free to edit the configuration files if needed
