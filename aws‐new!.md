@@ -389,10 +389,10 @@ Repeat Step 2.1.2 for:
             "Sid": "RestrictRDSInstanceTypes",
             "Effect": "Deny",
             "Action": "rds:CreateDBInstance",
-            "Resource": "*",
+            "Resource": "arn:aws:rds:*:*:db:*",
             "Condition": {
                 "ForAllValues:StringNotEquals": {
-                    "rds:db-instance-class": [
+                    "rds:DBInstanceClass": [
                         "db.t2.micro",
                         "db.t3.micro",
                         "db.t4g.micro"
