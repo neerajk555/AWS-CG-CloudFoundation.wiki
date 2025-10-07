@@ -433,6 +433,50 @@ Repeat Step 2.1.2 for:
             }
         },
         {
+            "Sid": "RequireTagsOnCreation",
+            "Effect": "Deny",
+            "Action": [
+                "ec2:RunInstances",
+                "ec2:CreateVolume",
+                "ec2:CreateSnapshot",
+                "s3:CreateBucket",
+                "rds:CreateDBInstance",
+                "rds:CreateDBSubnetGroup",
+                "rds:CreateDBParameterGroup",
+                "eks:CreateCluster",
+                "eks:CreateNodegroup",
+                "ecs:CreateCluster"
+            ],
+            "Resource": "*",
+            "Condition": {
+                "Null": {
+                    "aws:RequestTag/Project": "true"
+                }
+            }
+        },
+        {
+            "Sid": "RequireOwnerTagOnCreation", 
+            "Effect": "Deny",
+            "Action": [
+                "ec2:RunInstances",
+                "ec2:CreateVolume",
+                "ec2:CreateSnapshot",
+                "s3:CreateBucket",
+                "rds:CreateDBInstance",
+                "rds:CreateDBSubnetGroup",
+                "rds:CreateDBParameterGroup",
+                "eks:CreateCluster",
+                "eks:CreateNodegroup",
+                "ecs:CreateCluster"
+            ],
+            "Resource": "*",
+            "Condition": {
+                "Null": {
+                    "aws:RequestTag/Owner": "true"
+                }
+            }
+        },
+        {
             "Sid": "AllowConsoleAccess",
             "Effect": "Allow",
             "Action": [
@@ -899,48 +943,93 @@ Contact: [instructor-email@school.edu]
 - **In-Class Option**: Print individual sheets and distribute in person
 - **Secure Option**: Use encrypted file sharing service
 
-## Step 6: Set Up Resource Tagging for Easy Cleanup
+## Step 6: Understanding Resource Tagging for Easy Cleanup
 
-### 6.1 Require Mandatory Tags
-Add this condition to student policies:
+### 6.1 What is Resource Tagging?
+**Tags** are key-value pairs that you attach to AWS resources to help organize and manage them. For your class, tagging is **CRITICAL** because:
 
-```json
-{
-    "Condition": {
-        "StringEquals": {
-            "aws:RequestedRegion": "us-east-1"
-        },
-        "StringLike": {
-            "aws:RequestTag/Project": "AWS-Class-*",
-            "aws:RequestTag/Owner": "${aws:username}"
-        }
-    }
-}
+- **Easy Cleanup**: Find and delete all student resources at end of day
+- **Cost Tracking**: See exactly which student created what resources  
+- **Troubleshooting**: Quickly identify who owns a resource causing issues
+- **Budget Control**: Essential for staying within your $20 budget
+
+### 6.2 How the Tagging Policy Works (Already Built Into Your StudentFreeTierPolicy)
+
+**Good News**: The `StudentFreeTierPolicy` you created earlier already includes mandatory tagging requirements! Here's what it does:
+
+**What happens**: When a student tries to create a resource WITHOUT the required tags, AWS will **block the action** with an "Access Denied" error.
+
+**Required Tags**: Every resource must have BOTH tags:
+1. **Project**: Must start with "AWS-Class-" (e.g., "AWS-Class-JohnDoe")  
+2. **Owner**: The student's username (e.g., "student-01-smith-john")
+
+### 6.3 What Students Need to Know About Tagging
+
+**Important**: Include this in your student instructions:
+
+```markdown
+## CRITICAL: All Resources Must Be Tagged!
+
+When creating ANY AWS resource, you MUST add these two tags:
+
+### Required Tags for ALL Resources:
+- **Tag 1**: 
+  - Key: `Project`
+  - Value: `AWS-Class-[YourLastName]` (e.g., AWS-Class-Smith)
+- **Tag 2**:
+  - Key: `Owner` 
+  - Value: Your username (e.g., student-01-smith-john)
+
+### How to Add Tags:
+
+**In EC2 (when launching instance):**
+1. Launch Instance → Advanced Details → Tags
+2. Click "Add Tag"
+3. Key: Project, Value: AWS-Class-Smith
+4. Click "Add Tag" again  
+5. Key: Owner, Value: student-01-smith-john
+
+**In S3 (when creating bucket):**
+1. Create bucket → Properties → Tags
+2. Add the same two tags
+
+**In RDS (when creating database):**
+1. Create database → Additional configuration → Tags
+2. Add the same two tags
+
+### What Happens If You Forget Tags:
+❌ **You'll get "Access Denied" error**
+❌ **Resource creation will fail**
+✅ **Solution**: Always add tags before clicking "Create"
 ```
 
-### 6.2 Update Student Policy
-Modify the `StudentFreeTierPolicy` to require tags on resource creation:
+### 6.4 How Cleanup Works With Tags
 
-```json
-{
-    "Sid": "RequireTagsOnCreation",
-    "Effect": "Deny",
-    "Action": [
-        "ec2:RunInstances",
-        "ec2:CreateVolume",
-        "s3:CreateBucket",
-        "rds:CreateDBInstance",
-        "rds:CreateDBSubnetGroup"
-    ],
-    "Resource": "*",
-    "Condition": {
-        "Null": {
-            "aws:RequestTag/Project": "true",
-            "aws:RequestTag/Owner": "true"
-        }
-    }
-}
+**Daily Cleanup Script Uses Tags**: Your cleanup script finds resources by searching for:
+- All resources with tag `Project` starting with "AWS-Class-"
+- All resources with tag `Owner` containing "student-"
+
+**Example Cleanup Commands**:
+```bash
+# Find all student EC2 instances by tag
+aws ec2 describe-instances \
+    --filters "Name=tag:Project,Values=AWS-Class-*" \
+    --query 'Reservations[].Instances[].InstanceId' \
+    --output text
+
+# Find all student S3 buckets by tag  
+aws resourcegroupstaggingapi get-resources \
+    --resource-type-filters "s3:bucket" \
+    --tag-filters "Key=Project,Values=AWS-Class-*"
 ```
+
+### 6.5 Testing the Tagging Policy
+
+**Test with a student account**:
+1. Log in as a test student
+2. Try to create an EC2 instance WITHOUT tags → Should fail
+3. Try to create an EC2 instance WITH correct tags → Should succeed
+4. Verify tags appear on the resource in the console
 
 ## Step 7: Terraform Setup for Resource Management
 
