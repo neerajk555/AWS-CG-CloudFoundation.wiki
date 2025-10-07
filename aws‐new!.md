@@ -1,12 +1,14 @@
-# AWS Free Tier Student Account Setup Guide
+# AWS Paid Account Student Setup Guide - 3-Day Training ($20 Budget)
 
 ## Overview
-This guide provides step-by-step instructions for setting up AWS accounts for students with proper restrictions to ensure they can only use free tier services, are limited to us-east-1 region, and all resources can be easily managed and deleted by the instructor.
+This guide provides step-by-step instructions for setting up AWS accounts for students with a **$20 total budget for 3-day training**. Students will have access to EKS, EC2, RDS, S3, and other services with strict cost controls and automated daily cleanup to prevent budget overruns.
 
 ## Prerequisites
-- AWS Free Tier Account (instructor)
-- Students' email addresses
+- AWS Paid Account with $20 budget (instructor)
+- Students' email addresses  
 - Basic understanding of AWS IAM and billing
+- **Training Duration**: 3 days only
+- **Budget**: $20 total ($6.67 per day maximum)
 
 ## Step 1: Create Your AWS Free Tier Account (Detailed Instructions)
 
@@ -35,10 +37,10 @@ This guide provides step-by-step instructions for setting up AWS accounts for st
    - **Address**: Complete address information
    - Click "Continue"
 
-5. **Payment Information** (Required but won't be charged for free tier):
+5. **Payment Information** (Required for paid services):
    - **Credit/Debit Card**: Enter valid card information
    - **Billing address**: Same as contact or different if needed
-   - **IMPORTANT**: This is just for verification - free tier won't charge
+   - **IMPORTANT**: You will be charged for services beyond free tier - budget $20 for 3 days
    - Click "Verify and Continue"
 
 6. **Confirm Identity**:
@@ -125,11 +127,12 @@ This guide provides step-by-step instructions for setting up AWS accounts for st
 6. **Preview**: Review settings and click **"Create alarm"**
 7. **Check your email** and confirm SNS subscription
 
-**Step 2.1.3: Create Additional Alerts**
+**Step 2.1.3: Create Additional Alerts (Critical for $20 Budget)**
 Repeat Step 2.1.2 for:
 - **$5 Alert**: Alarm name "BillingAlert-5USD", threshold value: 5
-- **$10 Alert**: Alarm name "BillingAlert-10USD", threshold value: 10
-- **$25 Alert**: Alarm name "BillingAlert-25USD", threshold value: 25 (emergency alert)
+- **$10 Alert**: Alarm name "BillingAlert-10USD", threshold value: 10  
+- **$15 Alert**: Alarm name "BillingAlert-15USD", threshold value: 15 (warning - 75% of budget)
+- **$18 Alert**: Alarm name "BillingAlert-18USD", threshold value: 18 (EMERGENCY - 90% of budget)
 
 ### 2.2 Set Up AWS Budgets (Enhanced Protection)
 
@@ -146,7 +149,7 @@ Repeat Step 2.1.2 for:
    - **Budget renewal type**: Recurring budget
    - **Start month**: Current month
    - **Budgeting method**: Fixed
-   - **Enter budgeted amount**: $15.00 (safety buffer above $10)
+   - **Enter budgeted amount**: $20.00 (total training budget)
    - **Budget scope**: All AWS services
    - Click **"Next"**
 6. **Configure alerts**:
@@ -311,15 +314,7 @@ Repeat Step 2.1.2 for:
                 "lambda:UpdateFunctionConfiguration",
                 "lambda:GetFunction",
                 "lambda:ListFunctions",
-                "eks:CreateCluster",
-                "eks:DeleteCluster",
-                "eks:DescribeCluster",
-                "eks:ListClusters",
-                "eks:UpdateClusterConfig",
-                "eks:CreateNodegroup",
-                "eks:DeleteNodegroup",
-                "eks:DescribeNodegroup",
-                "eks:UpdateNodegroupConfig",
+
                 "iam:PassRole",
                 "iam:GetRole",
                 "iam:ListRoles",
@@ -330,10 +325,42 @@ Repeat Step 2.1.2 for:
                 "logs:CreateLogGroup",
                 "logs:DeleteLogGroup",
                 "logs:DescribeLogGroups",
+                "logs:CreateLogStream",
+                "logs:PutLogEvents",
+                "logs:DescribeLogStreams",
                 "cloudformation:CreateStack",
                 "cloudformation:DeleteStack",
                 "cloudformation:DescribeStacks",
-                "cloudformation:UpdateStack"
+                "cloudformation:UpdateStack",
+                "eks:CreateCluster",
+                "eks:DeleteCluster",
+                "eks:DescribeCluster",
+                "eks:ListClusters",
+                "eks:UpdateClusterConfig",
+                "eks:UpdateClusterVersion",
+                "eks:CreateNodegroup",
+                "eks:DeleteNodegroup",
+                "eks:DescribeNodegroup",
+                "eks:ListNodegroups",
+                "eks:UpdateNodegroupConfig",
+                "eks:UpdateNodegroupVersion",
+                "eks:CreateAddon",
+                "eks:DeleteAddon",
+                "eks:DescribeAddon",
+                "eks:ListAddons",
+                "eks:UpdateAddon",
+                "ecs:CreateCluster",
+                "ecs:DeleteCluster",
+                "ecs:DescribeClusters",
+                "ecs:CreateService",
+                "ecs:DeleteService",
+                "ecs:DescribeServices",
+                "ecs:RegisterTaskDefinition",
+                "ecs:DeregisterTaskDefinition",
+                "ecs:DescribeTaskDefinition",
+                "ecs:RunTask",
+                "ecs:StopTask",
+                "ecs:DescribeTasks"
             ],
             "Resource": "*",
             "Condition": {
@@ -351,7 +378,9 @@ Repeat Step 2.1.2 for:
                 "ForAllValues:StringNotEquals": {
                     "ec2:InstanceType": [
                         "t2.micro",
-                        "t3.micro"
+                        "t3.micro", 
+                        "t3.small",
+                        "t2.small"
                     ]
                 }
             }
@@ -486,19 +515,38 @@ Repeat Step 2.1.2 for:
     "Version": "2012-10-17",
     "Statement": [
         {
-            "Sid": "DenyCostlyServices",
+            "Sid": "DenyVeryExpensiveServices",
             "Effect": "Deny",
             "Action": [
                 "redshift:*",
-                "elasticsearch:*",
                 "sagemaker:*",
                 "workspaces:*",
                 "directconnect:*",
                 "route53resolver:*",
                 "globalaccelerator:*",
-                "aws-marketplace:*"
+                "aws-marketplace:*",
+                "opensearch:CreateDomain",
+                "elasticsearch:CreateElasticsearchDomain"
             ],
             "Resource": "*"
+        },
+        {
+            "Sid": "RestrictEKSNodeInstances",
+            "Effect": "Deny",
+            "Action": [
+                "eks:CreateNodegroup"
+            ],
+            "Resource": "*",
+            "Condition": {
+                "ForAllValues:StringNotEquals": {
+                    "eks:nodegroup-instance-types": [
+                        "t3.micro",
+                        "t3.small",
+                        "t2.micro",
+                        "t2.small"
+                    ]
+                }
+            }
         },
         {
             "Sid": "DenyLargeInstances",
@@ -1031,20 +1079,38 @@ aws rds describe-db-parameter-groups \
     fi
 done
 
-# Delete EKS clusters
-echo "Deleting EKS clusters..."
+# Delete EKS clusters (NOW ALLOWED but expensive - $0.10/hour each)
+echo "Deleting EKS clusters to control costs..."
 aws eks list-clusters --query 'clusters' --output text | while read cluster; do
     if [[ $cluster == *"student"* ]] || [[ $cluster == *"class"* ]]; then
-        echo "Deleting EKS cluster: $cluster"
+        echo "Deleting EKS cluster: $cluster (saves ~$2.40/day)"
         
-        # Delete node groups first
+        # Delete node groups first (these cost for EC2 instances)
         aws eks list-nodegroups --cluster-name "$cluster" --query 'nodegroups' --output text | while read nodegroup; do
+            echo "Deleting nodegroup: $nodegroup"
             aws eks delete-nodegroup --cluster-name "$cluster" --nodegroup-name "$nodegroup"
         done
         
         # Wait for node groups to be deleted, then delete cluster
+        echo "Waiting for nodegroups to delete..."
         sleep 300
         aws eks delete-cluster --name "$cluster"
+        echo "Deleted EKS cluster: $cluster"
+    fi
+done
+
+# Delete ECS clusters (much cheaper than EKS but still cleanup)
+echo "Deleting ECS clusters..."
+aws ecs list-clusters --query 'clusterArns' --output text | while read cluster; do
+    cluster_name=$(echo $cluster | sed 's/.*\///')
+    if [[ $cluster_name == *"student"* ]] || [[ $cluster_name == *"class"* ]]; then
+        echo "Deleting ECS cluster: $cluster_name"
+        # Stop all services first
+        aws ecs list-services --cluster "$cluster_name" --query 'serviceArns' --output text | while read service; do
+            aws ecs update-service --cluster "$cluster_name" --service "$service" --desired-count 0
+            aws ecs delete-service --cluster "$cluster_name" --service "$service"
+        done
+        aws ecs delete-cluster --cluster "$cluster_name"
     fi
 done
 
@@ -1114,13 +1180,29 @@ Create instructions for students:
 4. Tag all resources properly
 5. Resources will be cleaned up daily
 
-## Supported Services
-- **EC2**: t2.micro, t3.micro instances only
-- **S3**: Standard storage class only, 5GB free tier
-- **RDS**: db.t2.micro, db.t3.micro, db.t4g.micro only (20GB free storage)
-- **Lambda**: 1M free requests per month
-- **EKS**: Limited configuration with t3.micro nodes
-- **CloudFormation**: For infrastructure as code
+## Supported Services (3-Day Training - $20 Budget)
+- **EC2**: t2.micro, t2.small, t3.micro, t3.small instances only
+- **S3**: Standard storage class, reasonable usage limits
+- **RDS**: db.t2.micro, db.t3.micro, db.t4g.micro only (small storage limits)
+- **Lambda**: 1M requests per month (mostly free)
+- **EKS**: ✅ **ENABLED** - $0.10/hour per cluster (~$7.20 for 3 days)
+- **ECS**: Container service with EC2 instances
+- **CloudFormation**: Infrastructure as code (free)
+
+## Cost Breakdown for 3-Day Training:
+- **EKS Cluster**: $0.10/hour × 72 hours = ~$7.20
+- **EC2 Instances**: t3.small ~$0.02/hour × 72 hours = ~$1.44 each
+- **RDS**: db.t3.micro ~$0.017/hour × 72 hours = ~$1.22
+- **Load Balancer**: ~$0.025/hour × 72 hours = ~$1.80
+- **Storage & Data Transfer**: ~$2-4
+- **Total Estimated**: $15-18 for full usage (within $20 budget)
+
+## Services BLOCKED (Too Expensive)
+- **Redshift**: Data warehouse - very expensive
+- **SageMaker**: ML training instances - expensive
+- **Large EC2 instances**: m5.large and above
+- **OpenSearch clusters**: Expensive managed search
+- **WorkSpaces**: Virtual desktops
 
 ## S3 Usage Guidelines
 - **Free Tier Limits**: 5GB storage, 20,000 GET requests, 2,000 PUT requests
@@ -1136,6 +1218,19 @@ Create instructions for students:
 - **Multi-AZ**: Not allowed (extra cost)
 - **Read Replicas**: Not allowed (extra cost)
 
+## 💰 IMPORTANT: Budget Management (3-Day Training)
+- **Total Budget**: $20 for entire 3-day training
+- **EKS Cost**: ~$7.20 for full 3 days (keep cluster running)
+- **Daily Limit**: ~$6.67 per day maximum
+- **Cleanup Policy**: Resources deleted EVERY evening to control costs
+- **Emergency Shutdown**: All resources terminated if approaching $18
+
+## 🚨 Cost Monitoring Rules:
+- $5 reached: Warning email sent
+- $10 reached: Caution email sent  
+- $15 reached: Strong warning - daily cleanup mandatory
+- $18 reached: EMERGENCY - all student resources deleted immediately
+
 ## Need Help?
 Contact: [INSTRUCTOR-EMAIL]
 
@@ -1150,7 +1245,7 @@ aws s3api put-bucket-tagging --bucket aws-class-john-doe-bucket --tagging 'TagSe
 
 ### Creating an RDS Instance
 ```bash
-# Via CLI - MySQL free tier
+# Via CLI - MySQL small instance for training
 aws rds create-db-instance \
     --db-instance-identifier aws-class-john-db \
     --db-instance-class db.t3.micro \
@@ -1162,6 +1257,29 @@ aws rds create-db-instance \
     --no-multi-az \
     --no-publicly-accessible \
     --tags Key=Project,Value=AWS-Class-JohnDoe Key=Owner,Value=student-doe-john
+```
+
+### Creating an EKS Cluster (NEW - Now Allowed!)
+```bash
+# Create EKS cluster (costs ~$2.40/day)
+aws eks create-cluster \
+    --name aws-class-john-cluster \
+    --version 1.28 \
+    --role-arn arn:aws:iam::ACCOUNT:role/eks-service-role \
+    --resources-vpc-config subnetIds=subnet-xxx,subnet-yyy \
+    --tags Project=AWS-Class-JohnDoe,Owner=student-doe-john
+
+# Create node group with small instances
+aws eks create-nodegroup \
+    --cluster-name aws-class-john-cluster \
+    --nodegroup-name aws-class-john-nodes \
+    --instance-types t3.small \
+    --ami-type AL2_x86_64 \
+    --node-role arn:aws:iam::ACCOUNT:role/NodeInstanceRole \
+    --subnets subnet-xxx subnet-yyy \
+    --capacity-type ON_DEMAND \
+    --scaling-config minSize=1,maxSize=2,desiredSize=1 \
+    --tags Project=AWS-Class-JohnDoe,Owner=student-doe-john
 ```
 ```
 
@@ -1234,11 +1352,14 @@ aws rds create-db-instance \
 - [ ] **Emergency contact**: How to reach instructor if locked out
 - [ ] **Next class preview**: What services we'll explore next
 
-**After Class (Instructor Tasks):**
+**After Class (Instructor Tasks - CRITICAL for $20 Budget):**
 - [ ] **Run cleanup script** to delete all student resources
-- [ ] **Check billing dashboard** for any unexpected costs
+- [ ] **Check billing dashboard** - should be under daily limit ($6.67)
 - [ ] **Review CloudWatch alerts** for any triggered alarms
+- [ ] **Calculate remaining budget** for next day
 - [ ] **Note any students who had login/access issues** for follow-up
+- [ ] **If approaching $15 total**: Send warning to all students
+- [ ] **If over $18**: Emergency shutdown all resources immediately
 
 **Troubleshooting Quick Reference:**
 - **Can't log in**: Check username spelling, caps lock, account ID
@@ -1566,4 +1687,30 @@ aws cloudtrail lookup-events \
 3. Confirm region settings
 4. Test with instructor account
 
-This guide provides a comprehensive framework for managing AWS student accounts safely within free tier limits while maintaining full control over costs and resources.
+## 3-Day Training Schedule & Budget Management
+
+### Day 1: Foundation ($0-7 budget)
+- **Morning**: Account setup, EC2 basics, S3 introduction
+- **Afternoon**: RDS setup, basic container concepts with ECS
+- **Evening Cleanup**: Delete all resources except learning materials
+- **Expected Cost**: $3-5
+
+### Day 2: Container Services ($7-14 budget)  
+- **Morning**: EKS cluster creation (~$2.40 for the day)
+- **Afternoon**: Kubernetes deployments, services, ingress
+- **Evening**: Keep EKS cluster running overnight (additional $2.40)
+- **Expected Cost**: $6-9 total
+
+### Day 3: Advanced & Integration ($14-20 budget)
+- **Morning**: EKS + RDS integration, monitoring
+- **Afternoon**: CI/CD concepts, cleanup procedures
+- **Final Cleanup**: Delete ALL resources, final cost check
+- **Expected Cost**: $4-6 more (total $15-18)
+
+### Emergency Budget Controls:
+- **$10 reached**: Review all running resources
+- **$15 reached**: Mandatory evening cleanup 
+- **$18 reached**: STOP ALL ACTIVITIES, emergency cleanup
+- **$20 reached**: Training ends, all resources deleted
+
+This guide provides a comprehensive framework for managing AWS student accounts with strict budget controls while enabling hands-on experience with production-grade services including Kubernetes.
