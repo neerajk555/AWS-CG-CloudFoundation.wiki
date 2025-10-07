@@ -392,7 +392,7 @@ Repeat Step 2.1.2 for:
             "Resource": "arn:aws:rds:*:*:db:*",
             "Condition": {
                 "ForAllValues:StringNotEquals": {
-                    "rds:DBInstanceClass": [
+                    "rds:db-instance-class": [
                         "db.t2.micro",
                         "db.t3.micro",
                         "db.t4g.micro"
